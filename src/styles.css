@@ -185,3 +185,23 @@ p, h1, h2 { margin: 0; }
   #chat { width: 52px; height: 52px; right: 16px; bottom: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; } *, *::before, *::after { transition: none !important; } }
+
+#nav, #chat, .language-switch { --u: min(calc(100vw / 1440), calc(100svh / 810)); }
+.language-switch { position: fixed; z-index: 22; top: calc(76 * var(--u)); right: calc(28 * var(--u)); display: flex; align-items: center; gap: 8px; font: 600 12px/1 Jost, sans-serif; letter-spacing: .08em; color: var(--ink); }
+.language-switch a { padding: 6px 2px; opacity: .6; }
+.language-switch a[aria-current="true"] { color: var(--mus); opacity: 1; }
+.locale-ru .h, .locale-ru .p, .locale-ru .menu-italic { font-family: Georgia, 'Times New Roman', serif; }
+.locale-ru #s1a .h { font-size: calc(47 * var(--u)); }
+.locale-ru #s1b .h { font-size: calc(40 * var(--u)); letter-spacing: .025em; }
+.locale-ru #s1b .p { font-size: calc(23 * var(--u)); }
+.locale-ru .lab { letter-spacing: .07em; font-size: calc(17 * var(--u)); }
+.locale-ru .tag { letter-spacing: .07em; }
+@media (max-width: 820px) {
+  #nav, #chat, .language-switch { --u: 1px; }
+  .language-switch { top: 57px; right: 18px; font-size: 11px; gap: 6px; }
+  .language-switch a { padding: 5px 2px; }
+  .locale-ru #s1a .h { font-size: clamp(27px, 6.2vw, 44px); }
+  .locale-ru #s1b .p { font-size: clamp(15px, 2.3vw, 19px); }
+  .locale-ru .lab { font-size: 9px; letter-spacing: .02em; gap: 5px; }
+  .locale-ru .tag { font-size: 9px; letter-spacing: .02em; }
+}
