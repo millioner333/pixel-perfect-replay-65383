@@ -33,19 +33,16 @@ export function useBurgerStory() {
       videos.set(key, video); video.load();
       if (key === 'A' && !introStart) introStart = performance.now();
     };
-    const startNext = (key: string) => {
-      if (key === 'A') { if (!introStart) introStart = performance.now(); worker.postMessage({ key: 'B', url: CLIPS.B }); }
-      if (key === 'B') worker.postMessage({ key: 'C', url: CLIPS.C });
-    };
     worker.onmessage = ({ data }: MessageEvent<{ key: string; i?: number; blob?: Blob; done?: boolean; error?: string }>) => {
       if (disposed) return;
       if (data.blob && data.i !== undefined) { blobs.set(`${data.key}:${data.i}`, data.blob); lastIndex[data.key] = Math.max(lastIndex[data.key] ?? -1, data.i); }
       if (data.done) stage.dataset[`decoded${data.key}`] = 'true';
-      if (data.done || data.error) { if (data.error) fallback(data.key); startNext(data.key); }
+      if (data.error) fallback(data.key);
+      if (data.key === 'A' && (data.done || data.error) && !introStart) introStart = performance.now();
     };
     worker.onerror = () => { for (const key of ['A', 'B', 'C']) fallback(key); };
-    worker.postMessage({ key: 'A', url: CLIPS.A });
-    const giveUp = window.setTimeout(() => { if (!introStart) { fallback('A'); startNext('A'); } }, 15000);
+    worker.postMessage({ clips: CLIPS });
+    const giveUp = window.setTimeout(() => { if (!introStart) fallback('A'); }, 15000);
     const getFrame = (key: string, i: number): Frame | null => {
       const indexWanted = i;
       i = Math.min(i, lastIndex[key] ?? -1);

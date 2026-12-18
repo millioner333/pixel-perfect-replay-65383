@@ -1,6 +1,6 @@
 import { createFileRoute, getRouteApi, Link } from "@tanstack/react-router";
 import { useBurgerStory } from '@/lib/use-burger-story';
-import { PLATE } from '@/lib/story-timeline';
+import { CLIPS, PLATE } from '@/lib/story-timeline';
 import { languageOf, storyCopy } from '@/lib/story-language';
 import { z } from 'zod';
 
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
       { property: 'og:title', content: copy.title }, { property: 'og:description', content: copy.description },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary_large_image' },
-    ] };
+    ], links: Object.values(CLIPS).map(href => ({ rel: 'preload', as: 'fetch', href, crossOrigin: 'anonymous' })) };
   },
 });
 
@@ -44,7 +44,7 @@ function Index() {
       </div>
       <section id="story" aria-label={copy.story}>
         <div id="stage" ref={stageRef} data-testid="burger-stage" data-ready={ready}>
-          <img id="plate" src={PLATE} alt={copy.plate} fetchPriority="high" />
+          <img id="plate" src={PLATE} alt={copy.plate} loading="eager" fetchPriority="high" />
           <canvas id="cv" aria-label={copy.film} role="img" />
           <div className="ui" id="u1">
             <div id="s1a"><p className="eb reveal">{copy.section1}</p><h1 className="h reveal">{copy.headline1[0]}<br />{copy.headline1[1]}<br />{copy.headline1[2]}</h1><div className="reveal desktop-order"><OrderButton /></div></div>

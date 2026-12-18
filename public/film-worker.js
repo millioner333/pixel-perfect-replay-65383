@@ -1,9 +1,23 @@
 /* Decode once, store compressed frames, and keep scrubbing independent of video seeking. */
-importScripts('https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js');
-self.onmessage = async ({ data: { key, url } }) => {
+importScripts('/vendor/mp4box.all.min.js');
+// Start every download immediately; decode serially to bound decoder memory.
+self.onmessage = async ({ data: { clips } }) => {
+  const downloads = Object.entries(clips).map(([key, url]) => ({
+    key,
+    result: fetch(url, { mode: 'cors' }).then(response => {
+      if (!response.ok) throw new Error(`Film request failed: ${response.status}`);
+      return response.arrayBuffer();
+    }).then(buffer => ({ buffer }), error => ({ error }))
+  }));
+  for (const { key, result } of downloads) {
+    const downloaded = await result;
+    if (downloaded.error) self.postMessage({ key, error: String(downloaded.error) });
+    else await decodeFilm(key, downloaded.buffer);
+  }
+};
+async function decodeFilm(key, buffer) {
   try {
     if (!self.VideoDecoder) throw new Error('WebCodecs unavailable');
-    const buffer = await (await fetch(url, { mode: 'cors' })).arrayBuffer();
     const file = MP4Box.createFile();
     const samples = [];
     let track;
@@ -47,4 +61,4 @@ self.onmessage = async ({ data: { key, url } }) => {
     if (decodeError) throw decodeError;
     self.postMessage({ key, done: true });
   } catch (error) { self.postMessage({ key, error: String(error) }); }
-};
+}

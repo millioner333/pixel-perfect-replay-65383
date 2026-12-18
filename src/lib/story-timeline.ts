@@ -1,9 +1,3 @@
-import classicReveal from '@/assets/classic-reveal.mp4.asset.json';
-import classicLayers from '@/assets/classic-layers.mp4.asset.json';
-import classicAssemble from '@/assets/classic-assemble.mp4.asset.json';
-import classicStill from '@/assets/classic-burger.png.asset.json';
-import classicMenu from '@/assets/classic-menu.png.asset.json';
-
 export const clamp = (v: number) => Math.max(0, Math.min(1, v));
 export const seg = (v: number, a: number, b: number) => clamp((v - a) / (b - a));
 export const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -18,6 +12,6 @@ export function filmAt(progress: number, introSeconds: number) {
   if (s <= .55) return { key: 'B', time: 4.2 };
   return { key: 'C', time: seg(s, .55, .75) * 3.3 };
 }
-export const CLIPS = { A: classicReveal.url, B: classicLayers.url, C: classicAssemble.url };
-export const STILL = classicStill.url;
-export const PLATE = classicMenu.url;
+export const CLIPS = { A: '/films/classic-reveal.mp4', B: '/films/classic-layers.mp4', C: '/films/classic-assemble.mp4' };
+export const STILL = '/films/classic-burger.png';
+export const PLATE = '/films/classic-menu.png';

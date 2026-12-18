@@ -32,4 +32,5 @@ use the editor.
 ## Architecture
 - Keep this app in TanStack Start with the story at the index route; it is a live web app, not an HTML download.
 - Decode the supplied burger films in a browser worker and cache compressed frames with a bounded bitmap LRU; single-keyframe video seeking is unsuitable for reversible scrubbing.
+- Serve story films and their decoder from public/films and public/vendor, preload all films on page opening, and decode serially to keep eager downloads independent of decoder memory.
 - Keep animation mathematics in client-safe helpers with tests, and canvas/UI effects in the story hook so timeline rules remain independently checkable.
