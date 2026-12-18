@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Keep this app in TanStack Start with the story at the index route; it is a live web app, not an HTML download.
+- Decode the supplied burger films in a browser worker and cache compressed frames with a bounded bitmap LRU; single-keyframe video seeking is unsuitable for reversible scrubbing.
+- Keep animation mathematics in client-safe helpers with tests, and canvas/UI effects in the story hook so timeline rules remain independently checkable.
