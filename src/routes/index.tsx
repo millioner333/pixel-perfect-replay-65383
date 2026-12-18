@@ -1,6 +1,6 @@
 import { createFileRoute, getRouteApi, Link } from "@tanstack/react-router";
 import { useBurgerStory } from '@/lib/use-burger-story';
-import { PLATE, STILL } from '@/lib/story-timeline';
+import { PLATE } from '@/lib/story-timeline';
 import { languageOf, storyCopy } from '@/lib/story-language';
 import { z } from 'zod';
 
@@ -14,8 +14,8 @@ export const Route = createFileRoute("/")({
     return { meta: [
       { title: copy.title }, { name: 'description', content: copy.description },
       { property: 'og:title', content: copy.title }, { property: 'og:description', content: copy.description },
-      { property: 'og:type', content: 'website' }, { property: 'og:image', content: STILL },
-      { name: 'twitter:card', content: 'summary_large_image' }, { name: 'twitter:image', content: STILL },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary_large_image' },
     ] };
   },
 });

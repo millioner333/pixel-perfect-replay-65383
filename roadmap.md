@@ -3,6 +3,6 @@
 - [x] Implement cached film decoding, reversible scrubbing and plinth landing.
 - [x] Check desktop, tablet and phone layouts, reduced motion and timeline tests.
 
-- [ ] Replace the hero media with a classic burger — waiting for generation spending approval or user media.
-- [ ] Match bilingual copy, layer labels and final CLASSIC placement to the new media.
-- [ ] Check the replacement films, reverse scrubbing and desktop/phone views.
+- [x] Replace the hero media with new classic-burger images and three 5-second 1080p films.
+- [x] Match bilingual copy, layer labels and final CLASSIC placement to the new media.
+- [x] Check the replacement films, reverse scrubbing and desktop/phone views.

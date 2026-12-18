@@ -121,10 +121,10 @@ export function useBurgerStory() {
       if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       const k2 = ease(seg(s, .02, .14));
-      let fw = mobile ? 2.2 * W * lerp(Math.min(1, H / 844), 1, k2) : lerp(1394, 1477, k2) * u;
+      let fw = mobile ? 1.8 * W * lerp(Math.min(1, H / 844), 1, k2) : lerp(1171, 1241, k2) * u;
       let fh = fw * 9 / 16;
       let x = mobile ? lerp(.5, .385, k2) * W - .485 * fw : W / 2 + lerp(4, -16, k2) * u - lerp(.492, .48, k2) * fw;
-      let y = mobile ? lerp(H < 700 ? .49 : .5, .53, k2) * H - .5 * fh : H / 2 + lerp(-431, -374, k2) * u;
+      let y = mobile ? lerp(H < 700 ? .49 : .5, .53, k2) * H - .5 * fh : H / 2 + lerp(-368, -308, k2) * u;
       const pw = mobile ? 1.04 * W : 1440 * u, ph = pw * 9 / 16, px = (W - pw) / 2;
       const copyBottom = stage.querySelector('#s3t')!.getBoundingClientRect().height + 84;
       const py = mobile ? (copyBottom + 24 + H - 70 - ph) / 2 : H / 2 - 405 * u;
@@ -138,12 +138,12 @@ export function useBurgerStory() {
           if (previous) { sc.globalAlpha = 1 - smooth(seg(film.time, 0, .5)); sc.drawImage(previous, 0, 0, 1600, 900); sc.globalAlpha = 1; }
         }
         if (land > 0) {
-          const k = .151 * pw / (.346 * fw);
+          const k = .151 * pw / (.40 * fw);
           const cx = lerp(x + .493 * fw, px + .4155 * pw, land);
-          const cy = lerp(y + .53 * fh, py + .808 * ph - (.833 - .53) * fh * k, land);
+          const cy = lerp(y + .53 * fh, py + .808 * ph - (.846 - .53) * fh * k, land);
           fw *= lerp(1, k, land); fh = fw * 9 / 16; x = cx - .493 * fw; y = cy - .53 * fh;
           const radius = lerp(3, 1, clamp(land * 3));
-          sc.save(); sc.translate(.493 * 1600, .53 * 900); sc.scale(.2 * 1600 * radius, .36 * 900 * radius);
+          sc.save(); sc.translate(.493 * 1600, .53 * 900); sc.scale(.24 * 1600 * radius, .36 * 900 * radius);
           const gradient = sc.createRadialGradient(0, 0, .8, 0, 0, 1); gradient.addColorStop(0, 'rgba(0,0,0,1)'); gradient.addColorStop(1, 'rgba(0,0,0,0)');
           sc.globalCompositeOperation = 'destination-in'; sc.fillStyle = gradient; sc.fillRect(-10, -10, 20, 20); sc.restore(); sc.globalCompositeOperation = 'source-over';
           ctx.drawImage(scratch, x, y, fw, fh);
@@ -157,11 +157,11 @@ export function useBurgerStory() {
       }
       show('#s1a', 1 - smooth(seg(s, .02, .085)), -seg(s, 0, .1) * 60 * u); show('#s1b', 1 - smooth(seg(s, .02, .085)), -seg(s, 0, .1) * 60 * u);
       show('#s2t', smooth(seg(s, .06, .12)) * (1 - smooth(seg(s, .60, .72))), (1 - out(seg(s, .06, .13))) * 26 * u - ease(seg(s, .60, .72)) * .28 * H);
-      const points = [[.612, .232], [.595, .357], [.617, .598], [.598, .710]];
-      const desktop = [[874, 239], [866, 335], [898, 531], [866, 623]];
+      const points = [[.65, .19], [.65, .40], [.65, .62], [.65, .85]];
+      const desktop = [[898, 229], [898, 376], [898, 529], [898, 690]];
       stage.querySelectorAll<HTMLElement>('.lab').forEach((el, i) => {
         const p = points[i]!, d = desktop[i]!;
-        const lx = mobile ? x + p[0]! * fw + 7 : W / 2 + (d[0]! - 720) * u;
+        const lx = mobile ? Math.min(x + p[0]! * fw + 7, .61 * W) : W / 2 + (d[0]! - 720) * u;
         const ly = mobile ? y + p[1]! * fh : H / 2 + (d[1]! - 405) * u;
         Object.assign(el.style, { left: `${lx}px`, top: `${ly}px` });
         const a = seg(s, .36 + .012 * i, .4 + .012 * i);
@@ -171,7 +171,7 @@ export function useBurgerStory() {
       show('#arrows', smooth(seg(s, .1, .14)) * (1 - smooth(seg(s, .58, .66)))); show('#dash', 1 - smooth(seg(s, .68, .76)));
       stage.querySelectorAll('.dash-bar').forEach((el, i) => el.classList.toggle('active', i === (s < .08 ? 0 : 1)));
       show('#s3t', smooth(seg(s, .8, .88)), (1 - out(seg(s, .8, .88))) * 30 * u);
-      const tags = [[.0993, .479], [.268, .421], [.4174, .495], [.568, .321], [.72, .509], [.8917, .396]];
+      const tags = [[.0993, .479], [.268, .421], [.4174, .57], [.568, .321], [.72, .509], [.8917, .396]];
       stage.querySelectorAll<HTMLElement>('.tag').forEach((el, i) => {
         const t = tags[i]!, a = seg(s, .83 + .01 * i, .89 + .01 * i);
         el.style.left = `${px + t[0]! * pw}px`; el.style.top = `${py + t[1]! * ph}px`;
